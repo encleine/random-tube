@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>encleine-∞</title>
+
+    <meta property="og:title" content="encleine-∞" />
+    <meta property="og:description" content="tune in." />
+    <meta property="og:image" content="https://mydomain.com/preview.png" />
+    <meta property="og:url" content="https://mydomain.com" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="encleine-∞" />
+    <meta name="twitter:description" content="tune in." />
+    <meta name="twitter:image" content="https://mydomain.com/preview.png" />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230b0d0f'/%3E%3Crect x='8' y='14' width='48' height='32' rx='4' fill='%2314181c' stroke='%233ddc84' stroke-width='2'/%3E%3Ctext x='32' y='36' font-family='monospace' font-size='16' fill='%233ddc84' text-anchor='middle'%3E∞%3C/text%3E%3C/svg%3E"
+    />
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=VT323&family=Space+Mono:wght@400;700&display=swap");
+
+      :root {
+        /* Core Palette */
+        --void: #0b0d0f;
+        --void-rgb: 11, 13, 15;
+
+        --tube: #14181c;
+        --paper: #e9e6dd;
+
+        --static-grey: #7c8791;
+        --text-muted: #4a5259;
+
+        --tape-yellow: #f2c14e;
+        --tape-yellow-rgb: 242, 193, 78;
+
+        --scan-green: #3ddc84;
+        --scan-green-rgb: 61, 220, 132;
+        --scan-green-light: #6df0a5;
+        --scan-green-dark: #279e5c;
+        --scan-green-border: #1a5e39;
+
+        --glitch-red: #ff3b5c;
+        --glitch-red-dark: #8f1729;
+
+        /* Hardware Materials */
+        --chassis-dark: #04070a;
+        --bezel-dark: #1f262c;
+
+        /* Physical Switch Colors */
+        --knob-light: #a8b0b8;
+        --knob-dark: #565f66;
+        --knob-border: #40484f;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: var(--void);
+        color: var(--paper);
+        font-family: "Space Mono", monospace;
+        overflow: hidden;
+      }
+
+      .rig {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        position: relative;
+      }
+
+      .rig::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.025) 0px,
+          rgba(255, 255, 255, 0.025) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+        z-index: 50;
+        mix-blend-mode: overlay;
+      }
+
+      .console {
+        width: min(920px, 100%);
+      }
+
+      .header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 10px;
+        font-family: "VT323", monospace;
+      }
+
+      .logo {
+        font-size: 28px;
+        letter-spacing: 3px;
+        color: var(--tape-yellow);
+        text-shadow: 0 0 8px rgba(var(--tape-yellow-rgb), 0.35);
+      }
+
+      .channel-readout {
+        font-size: 28px;
+        color: var(--scan-green);
+        letter-spacing: 2px;
+        text-shadow: 0 0 8px rgba(var(--scan-green-rgb), 0.4);
+      }
+
+      .screen-frame {
+        position: relative;
+        background: transparent;
+        border: 3px solid var(--bezel-dark);
+        border-radius: 10px;
+        box-shadow:
+          0 0 0 6px var(--tube),
+          0 0 0 8px var(--chassis-dark),
+          0 30px 60px -20px rgba(0, 0, 0, 0.8);
+        padding: 10px;
+      }
+
+      .screen {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #000;
+        border-radius: 4px;
+        overflow: hidden;
+        animation: powerOn 900ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+      }
+
+      @keyframes powerOn {
+        0% {
+          transform: scaleY(0.02) scaleX(0.4);
+          filter: brightness(4);
+          opacity: 0;
+        }
+        8% {
+          transform: scaleY(0.02) scaleX(1);
+          filter: brightness(6);
+          opacity: 1;
+        }
+        20% {
+          transform: scaleY(1) scaleX(1);
+          filter: brightness(3);
+        }
+        28% {
+          filter: brightness(0.5);
+        }
+        36% {
+          filter: brightness(2);
+        }
+        44% {
+          filter: brightness(0.8);
+        }
+        100% {
+          transform: scaleY(1) scaleX(1);
+          filter: brightness(1);
+          opacity: 1;
+        }
+      }
+
+      .screen::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 15;
+        pointer-events: none;
+        background:
+          radial-gradient(
+            120% 100% at 50% 50%,
+            transparent 60%,
+            rgba(0, 0, 0, 0.55) 100%
+          ),
+          linear-gradient(rgba(255, 255, 255, 0.05), transparent 20%);
+        box-shadow: inset 0 0 60px 10px rgba(0, 0, 0, 0.6);
+      }
+
+      .screen iframe,
+      .screen > div#player {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        opacity: 1;
+        transition: opacity 0.15s ease;
+      }
+
+      .screen.flipping iframe,
+      .screen.flipping > div#player {
+        opacity: 0;
+      }
+
+      .static-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+        opacity: 0;
+        pointer-events: none;
+        background-image: repeating-conic-gradient(
+          #000 0% 0.0001%,
+          #fff 0.0001% 0.0002%
+        );
+        background-size: 3px 3px;
+        filter: contrast(140%) brightness(0.9);
+      }
+
+      .screen.flipping .static-overlay {
+        opacity: 0.9;
+        animation: staticz 0.5s steps(6) infinite;
+      }
+
+      @keyframes staticz {
+        0% {
+          transform: translate(0, 0);
+        }
+        20% {
+          transform: translate(-1%, 1%);
+        }
+        40% {
+          transform: translate(1%, -1%);
+        }
+        60% {
+          transform: translate(-1%, -1%);
+        }
+        80% {
+          transform: translate(1%, 1%);
+        }
+        100% {
+          transform: translate(0, 0);
+        }
+      }
+
+      .flip-label {
+        position: absolute;
+        inset: 0;
+        z-index: 21;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        font-family: "VT323", monospace;
+        font-size: clamp(28px, 6vw, 56px);
+        color: var(--glitch-red);
+        letter-spacing: 4px;
+        text-shadow:
+          2px 0 var(--scan-green),
+          -2px 0 var(--tape-yellow);
+      }
+
+      .screen.flipping .flip-label {
+        display: flex;
+      }
+
+      .pause-mask {
+        position: absolute;
+        inset: 0;
+        z-index: 18;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(var(--void-rgb), 0.92);
+        cursor: pointer;
+      }
+
+      .pause-mask.visible {
+        display: flex;
+      }
+
+      .pause-mask-icon {
+        width: 46px;
+        height: 46px;
+        fill: var(--scan-green);
+        filter: drop-shadow(0 0 10px rgba(var(--scan-green-rgb), 0.5));
+      }
+
+      .control-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 18px;
+        flex-wrap: wrap;
+      }
+
+      .controls-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .now-playing {
+        font-size: 13px;
+        color: var(--static-grey);
+        letter-spacing: 0.5px;
+      }
+      .now-playing span {
+        color: var(--paper);
+      }
+
+      button#nextBtn {
+        background: var(--glitch-red);
+        color: var(--void);
+        border: none;
+        font-family: "VT323", monospace;
+        font-size: 22px;
+        letter-spacing: 2px;
+        padding: 10px 26px;
+        border-radius: 4px;
+        cursor: pointer;
+        box-shadow:
+          0 4px 0 var(--glitch-red-dark),
+          0 6px 10px rgba(0, 0, 0, 0.5);
+        transition: transform 0.05s ease;
+      }
+
+      .volume-group {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 44px;
+        background: var(--void);
+        border-radius: 4px;
+        padding: 0 12px;
+      }
+
+      .volume-group:hover {
+        box-shadow:
+          inset 0 2px 6px rgba(0, 0, 0, 0.7),
+          0 0 10px rgba(var(--scan-green-rgb), 0.15);
+      }
+
+      .mute-toggle {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .mute-toggle input {
+        display: none;
+      }
+
+      .toggle-track {
+        position: relative;
+        width: 22px;
+        height: 38px;
+        background: var(--chassis-dark);
+        box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8);
+        transition: box-shadow 0.2s ease;
+      }
+
+      .toggle-thumb {
+        position: absolute;
+        left: 2px;
+        top: 27px;
+        width: 18px;
+        height: 9px;
+        background: linear-gradient(
+          to bottom,
+          var(--knob-light) 0%,
+          var(--static-grey) 45%,
+          var(--knob-dark) 100%
+        );
+        border: 1px solid var(--knob-border);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        transition:
+          top 0.18s ease,
+          background 0.18s ease,
+          box-shadow 0.18s ease;
+      }
+
+      input:checked ~ .toggle-track {
+        box-shadow:
+          inset 0 2px 5px rgba(0, 0, 0, 0.8),
+          0 0 10px rgba(var(--scan-green-rgb), 0.35);
+      }
+
+      input:checked ~ .toggle-track .toggle-thumb {
+        top: 2px;
+        background: linear-gradient(
+          to bottom,
+          var(--scan-green-light) 0%,
+          var(--scan-green) 45%,
+          var(--scan-green-dark) 100%
+        );
+        border: 1px solid var(--scan-green-border);
+        box-shadow:
+          0 0 8px rgba(var(--scan-green-rgb), 0.6),
+          inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      }
+
+      .mute-toggle:hover input:not(:disabled) ~ .toggle-track {
+        box-shadow:
+          inset 0 2px 5px rgba(0, 0, 0, 0.8),
+          0 0 8px rgba(var(--tape-yellow-rgb), 0.25);
+      }
+
+      input:disabled ~ .toggle-track {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      .mute-toggle input:disabled {
+        cursor: not-allowed;
+      }
+
+      input#volSlider {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 130px;
+        height: 30px;
+        background: transparent;
+        outline: none;
+        cursor: pointer;
+      }
+
+      input#volSlider:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      input#volSlider::-webkit-slider-runnable-track {
+        height: 6px;
+        border-radius: 3px;
+        background: var(--bezel-dark);
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
+      }
+
+      input#volSlider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        margin-top: -12px;
+        width: 16px;
+        height: 30px;
+        border-radius: 3px;
+        background: linear-gradient(
+          to bottom,
+          var(--scan-green-light) 0%,
+          var(--scan-green) 45%,
+          var(--scan-green-dark) 100%
+        );
+        border: 1px solid var(--scan-green-border);
+        cursor: pointer;
+        box-shadow:
+          0 0 8px rgba(var(--scan-green-rgb), 0.6),
+          inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        transition:
+          filter 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+
+      input#volSlider::-webkit-slider-thumb:hover {
+        filter: brightness(1.15);
+        box-shadow:
+          0 0 14px rgba(var(--scan-green-rgb), 0.9),
+          inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      }
+
+      input#volSlider::-moz-range-track {
+        height: 6px;
+        border-radius: 3px;
+        background: var(--bezel-dark);
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
+      }
+
+      input#volSlider::-moz-range-thumb {
+        width: 16px;
+        height: 30px;
+        border-radius: 3px;
+        background: linear-gradient(
+          to bottom,
+          var(--scan-green-light) 0%,
+          var(--scan-green) 45%,
+          var(--scan-green-dark) 100%
+        );
+        border: 1px solid var(--scan-green-border);
+        cursor: pointer;
+        box-shadow:
+          0 0 8px rgba(var(--scan-green-rgb), 0.6),
+          inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        transition:
+          filter 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+
+      input#volSlider::-moz-range-thumb:hover {
+        filter: brightness(1.15);
+      }
+
+      button#nextBtn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+        box-shadow: none;
+      }
+
+      button#nextBtn:active {
+        transform: translateY(3px);
+        box-shadow:
+          0 1px 0 var(--glitch-red-dark),
+          0 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      button#nextBtn:focus-visible {
+        outline: 3px solid var(--scan-green);
+        outline-offset: 3px;
+      }
+
+      .hint {
+        margin-top: 14px;
+        font-size: 11px;
+        color: var(--text-muted);
+        letter-spacing: 0.5px;
+        text-align: center;
+      }
+
+      @media (max-width: 560px) {
+        .logo {
+          font-size: 22px;
+        }
+        .channel-readout {
+          font-size: 22px;
+        }
+        .control-row {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .now-playing {
+          text-align: center;
+        }
+        .controls-right {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 10px;
+        }
+        .volume-group {
+          justify-content: center;
+          width: 100%;
+        }
+        input#volSlider {
+          flex: 1;
+          width: auto;
+        }
+        button#nextBtn {
+          font-size: 18px;
+          padding: 12px 20px;
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="rig">
+      <div class="console">
+        <div class="header-row">
+          <div class="logo">CH-∞</div>
+          <div class="channel-readout" id="channelNum">CH 01</div>
+        </div>
+
+        <div class="screen-frame">
+          <div class="screen flipping" id="screen">
+            <div id="player"></div>
+            <div class="pause-mask" id="pauseMask">
+              <svg viewBox="0 0 24 24" class="pause-mask-icon">
+                <polygon points="7 4 20 12 7 20 7 4"></polygon>
+              </svg>
+            </div>
+            <div class="static-overlay"></div>
+            <div class="flip-label" id="flipLabel">-- TUNING IN --</div>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <div class="now-playing">
+            NOW SURFING: <span id="videoLabel">—</span>
+          </div>
+
+          <div class="controls-right">
+            <div class="volume-group">
+              <label class="mute-toggle" aria-label="Mute toggle">
+                <input type="checkbox" id="muteToggle" disabled />
+                <span class="toggle-track"
+                  ><span class="toggle-thumb"></span
+                ></span>
+              </label>
+              <input
+                type="range"
+                id="volSlider"
+                min="0"
+                max="100"
+                value="30"
+                disabled
+              />
+            </div>
+            <button id="nextBtn" disabled>📺 NEXT CHANNEL</button>
+          </div>
+        </div>
+
+        <div class="hint">
+          starts muted, because browsers block sound-on autoplay.<br />
+          so just unmute it yourself ah.
+        </div>
+      </div>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+
+    <script>
+      const VIDEOS = [
+        { id: "R2kovI6tpRE", label: "Track 01 (Offline Mode)" },
+        { id: "kKIHS1ByUuw", label: "Track 02 (Offline Mode)" },
+        { id: "S4LvI0Wtaww", label: "Track 03 (Offline Mode)" },
+        { id: "eDm1HBS9FCU", label: "Track 04 (Offline Mode)" },
+        { id: "2J51Q6pOATk", label: "Track 05 (Offline Mode)" },
+        { id: "Z8Gdq6uBdqc", label: "Track 06 (Offline Mode)" },
+        { id: "rqxmGjD8Lxw", label: "Track 07 (Offline Mode)" },
+        { id: "aoE1SSCjvDI", label: "Track 08 (Offline Mode)" },
+        { id: "YpJgEOR1iOs", label: "Track 09 (Offline Mode)" },
+        { id: "t_oFrxlYNMM", label: "Track 10 (Offline Mode)" },
+        { id: "S7OOvSZnmug", label: "Track 11 (Offline Mode)" },
+        { id: "QmpXxMto50k", label: "Track 12 (Offline Mode)" },
+        { id: "hOANxP-OoeE", label: "Track 13 (Offline Mode)" },
+        { id: "tD5u6iiXJO8", label: "Track 14 (Offline Mode)" },
+      ];
+
+      const screen = document.getElementById("screen");
+      const channelNum = document.getElementById("channelNum");
+      const videoLabel = document.getElementById("videoLabel");
+      const nextBtn = document.getElementById("nextBtn");
+      const pauseMask = document.getElementById("pauseMask");
+      const muteToggle = document.getElementById("muteToggle");
+      const volSlider = document.getElementById("volSlider");
+
+      let player;
+      let channel = 1;
+      let lastIndex = -1;
+      let isFlipping = false;
+      let currentVolume = 30;
+      let hasBooted = false;
+      let audioCtx = null;
+      let shuffleBag = [];
+
+      function pickRandom() {
+        if (VIDEOS.length === 1) return 0;
+
+        // 1. If the bag is empty, fill it with all possible indices and shuffle them
+        if (shuffleBag.length === 0) {
+          const indices = VIDEOS.map((_, i) => i);
+
+          // Fisher-Yates Shuffle algorithm
+          for (let i = indices.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [indices[i], indices[j]] = [indices[j], indices[i]];
+          }
+
+          // Prevent the first video of the new reshuffled bag from
+          // being the exact same as the last video we just watched
+          if (indices[0] === lastIndex && indices.length > 1) {
+            [indices[0], indices[1]] = [indices[1], indices[0]];
+          }
+
+          shuffleBag = indices;
+        }
+
+        // 2. Pull the next video out of the bag
+        lastIndex = shuffleBag.shift();
+        return lastIndex;
+      }
+
+      function playStaticBlip() {
+        try {
+          if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          if (audioCtx.state === "suspended") audioCtx.resume();
+
+          const duration = 0.14;
+          const sr = audioCtx.sampleRate;
+          const bufferSize = Math.floor(sr * duration);
+          const buffer = audioCtx.createBuffer(1, bufferSize, sr);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            const decay = 1 - i / bufferSize;
+            data[i] = (Math.random() * 2 - 1) * decay;
+          }
+
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.value = 2200;
+          filter.Q.value = 0.6;
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+
+          noise.connect(filter).connect(gain).connect(audioCtx.destination);
+          noise.start();
+        } catch (e) {
+          // Silent fail for static effect
+        }
+      }
+
+      function onYouTubeIframeAPIReady() {
+        const initialIdx = pickRandom();
+        const firstVid = VIDEOS[initialIdx];
+        videoLabel.textContent = firstVid.label || firstVid.id;
+
+        player = new YT.Player("player", {
+          videoId: firstVid.id,
+          playerVars: {
+            autoplay: 1,
+            mute: 1,
+            rel: 0,
+            modestbranding: 1,
+            controls: 0,
+            disablekb: 1,
+          },
+          events: {
+            onReady: onPlayerReady,
+            onStateChange: onPlayerStateChange,
+            onError: onPlayerError,
+          },
+        });
+      }
+
+      function updatePauseMask() {
+        if (!player) return;
+        const isPaused = player.getPlayerState() === YT.PlayerState.PAUSED;
+        pauseMask.classList.toggle("visible", isPaused);
+      }
+
+      function onPlayerStateChange(event) {
+        if (!hasBooted && event.data === YT.PlayerState.PLAYING) {
+          hasBooted = true;
+          flipLabel.textContent = "-- SEARCHING --";
+          screen.classList.remove("flipping");
+          nextBtn.disabled = false;
+          muteToggle.disabled = false;
+          volSlider.disabled = false;
+
+          player.setVolume(currentVolume);
+        }
+
+        if (
+          event.data === YT.PlayerState.PLAYING ||
+          event.data === YT.PlayerState.PAUSED
+        ) {
+          updatePauseMask();
+        }
+
+        if (event.data === YT.PlayerState.ENDED) {
+          flipChannel();
+        }
+      }
+
+      function onPlayerError(event) {
+        console.warn("youtube error", event.data, "- skipping channel");
+        if (!hasBooted) {
+          hasBooted = true;
+          flipLabel.textContent = "-- SEARCHING --";
+          nextBtn.disabled = false;
+          muteToggle.disabled = false;
+          volSlider.disabled = false;
+        }
+        isFlipping = false;
+        flipChannel();
+      }
+
+      function onPlayerReady(event) {
+        event.target.setVolume(currentVolume);
+        muteToggle.checked = !player.isMuted();
+      }
+
+      volSlider.addEventListener("input", (e) => {
+        currentVolume = Number(e.target.value);
+        if (player && player.setVolume) {
+          player.setVolume(currentVolume);
+          if (currentVolume > 0 && !muteToggle.checked) {
+            player.unMute();
+            muteToggle.checked = true;
+          }
+        }
+      });
+
+      muteToggle.addEventListener("change", () => {
+        if (!player) return;
+        if (muteToggle.checked) {
+          player.setVolume(currentVolume);
+          player.unMute();
+        } else {
+          player.mute();
+        }
+      });
+
+      function flipChannel() {
+        if (isFlipping || !hasBooted) return;
+        isFlipping = true;
+
+        playStaticBlip();
+
+        channel++;
+        channelNum.textContent = `CH ${String(channel).padStart(2, "0")}`;
+        screen.classList.add("flipping");
+
+        setTimeout(() => {
+          const idx = pickRandom();
+          const video = VIDEOS[idx];
+
+          if (player && player.loadVideoById) {
+            player.loadVideoById(video.id);
+            player.setVolume(currentVolume);
+          }
+          videoLabel.textContent = video.label || video.id;
+        }, 260);
+
+        setTimeout(() => {
+          screen.classList.remove("flipping");
+          isFlipping = false;
+        }, 550);
+      }
+
+      nextBtn.addEventListener("click", flipChannel);
+
+      pauseMask.addEventListener("click", () => {
+        if (player && player.playVideo) player.playVideo();
+      });
+    </script>
+  </body>
+</html>

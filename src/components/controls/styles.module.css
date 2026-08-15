@@ -1,0 +1,34 @@
+.controlRow {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 16px;
+	margin-top: 18px;
+	flex-wrap: wrap;
+}
+
+.controlsRight {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.hint {
+	margin-top: 14px;
+	font-size: 11px;
+	color: var(--text-muted);
+	letter-spacing: 0.5px;
+	text-align: center;
+}
+
+@media (max-width: 560px) {
+	.controlRow {
+		flex-direction: column;
+		align-items: stretch;
+	}
+	.controlsRight {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 10px;
+	}
+}

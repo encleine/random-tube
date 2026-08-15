@@ -1,0 +1,52 @@
+:root {
+	/* Core Palette */
+	--void: #0b0d0f;
+	--void-rgb: 11, 13, 15;
+
+	--tube: #14181c;
+	--paper: #e9e6dd;
+
+	--static-grey: #7c8791;
+	--text-muted: #4a5259;
+
+	--tape-yellow: #f2c14e;
+	--tape-yellow-rgb: 242, 193, 78;
+
+	--scan-green: #3ddc84;
+	--scan-green-rgb: 61, 220, 132;
+	--scan-green-light: #6df0a5;
+	--scan-green-dark: #279e5c;
+	--scan-green-border: #1a5e39;
+
+	--glitch-red: #ff3b5c;
+	--glitch-red-dark: #8f1729;
+
+	/* Hardware Materials */
+	--chassis-dark: #04070a;
+	--bezel-dark: #1f262c;
+
+	/* Physical Switch Colors */
+	--knob-light: #a8b0b8;
+	--knob-dark: #565f66;
+	--knob-border: #40484f;
+}
+
+* {
+	box-sizing: border-box;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+html,
+body {
+	margin: 0;
+	height: 100%;
+	background: var(--void);
+	color: var(--paper);
+	font-family: "Space Mono", monospace;
+	overflow: hidden;
+}
+
+#root {
+	height: 100%;
+}

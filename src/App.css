@@ -1,0 +1,15 @@
+.console {
+	width: min(920px, 100%);
+}
+
+@media (max-width: 560px) {
+	/* Mobile: full-height column. space-between keeps the header at the top,
+	the controls at the bottom, and the screen+title unit centered between
+	them, so the title stays glued under the screen. */
+	.console {
+		display: flex;
+		flex-direction: column;
+		min-height: 100%;
+		justify-content: space-between;
+	}
+}

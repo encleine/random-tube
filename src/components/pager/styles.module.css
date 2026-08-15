@@ -1,0 +1,35 @@
+.pager {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+
+.pageBtn {
+	min-width: 32px;
+	height: 32px;
+	padding: 0 8px;
+	border: 1px solid var(--bezel-dark);
+	border-radius: 4px;
+	background: var(--tube);
+	color: var(--static-grey);
+	font-family: "VT323", monospace;
+	font-size: 16px;
+	cursor: pointer;
+}
+.pageBtn:hover {
+	color: var(--paper);
+}
+.pageBtn:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+.pageBtn.active {
+	background: var(--scan-green);
+	color: var(--void);
+}
+
+.pageGap {
+	padding: 0 2px;
+	color: var(--text-muted);
+}

@@ -1,0 +1,30 @@
+.headerRow {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	margin-bottom: 10px;
+	font-family: "VT323", monospace;
+}
+
+.logo {
+	font-size: 28px;
+	letter-spacing: 3px;
+	color: var(--tape-yellow);
+	text-shadow: 0 0 8px rgba(var(--tape-yellow-rgb), 0.35);
+}
+
+.channelReadout {
+	font-size: 28px;
+	color: var(--scan-green);
+	letter-spacing: 2px;
+	text-shadow: 0 0 8px rgba(var(--scan-green-rgb), 0.4);
+}
+
+@media (max-width: 560px) {
+	.logo {
+		font-size: 22px;
+	}
+	.channelReadout {
+		font-size: 22px;
+	}
+}

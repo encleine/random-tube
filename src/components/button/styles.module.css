@@ -1,0 +1,41 @@
+.nextBtn {
+	background: var(--glitch-red);
+	color: var(--void);
+	border: none;
+	font-family: "VT323", monospace;
+	font-size: 22px;
+	letter-spacing: 2px;
+	padding: 10px 26px;
+	border-radius: 4px;
+	cursor: pointer;
+	box-shadow:
+		0 4px 0 var(--glitch-red-dark),
+		0 6px 10px rgba(0, 0, 0, 0.5);
+	transition: transform 0.05s ease;
+}
+
+.nextBtn:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+	box-shadow: none;
+}
+
+.nextBtn:active {
+	transform: translateY(3px);
+	box-shadow:
+		0 1px 0 var(--glitch-red-dark),
+		0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.nextBtn:focus-visible {
+	outline: 3px solid var(--scan-green);
+	outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+	.nextBtn {
+		font-size: 18px;
+		padding: 12px 20px;
+		width: 100%;
+	}
+}
