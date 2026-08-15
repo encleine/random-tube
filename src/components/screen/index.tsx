@@ -1,7 +1,8 @@
-import { memo, useCallback, useEffect, useRef } from "react";
-import ReactPlayer from "react-player";
+import { lazy, memo, Suspense, useCallback, useEffect, useRef } from "react";
 import { useTvStore } from "../../store";
 import styles from "./styles.module.css";
+
+const ReactPlayer = lazy(() => import("react-player"));
 
 interface YouTubeVideoElement extends HTMLVideoElement {
 	api?: {
@@ -183,30 +184,32 @@ function Screen({
 				<div
 					className={`${styles.screen} ${isFlipping ? styles.flipping : ""}`}
 				>
-					<ReactPlayer
-						ref={playerRef}
-						className={styles.player}
-						src={videoUrl}
-						playing={playing}
-						volume={1}
-						muted={true}
-						style={{
-							position: "absolute",
-							inset: 0,
-							width: "100%",
-							height: "100%",
-						}}
-						onEnded={onVideoEnd}
-						onError={onError}
-						onPlaying={handlePlaying}
-						onPause={onPause}
-						config={{
-							youtube: {
-								disablekb: 1,
-								rel: 0,
-							},
-						}}
-					/>
+					<Suspense fallback={<div className="spinner">Loading player...</div>}>
+						<ReactPlayer
+							ref={playerRef}
+							className={styles.player}
+							src={videoUrl}
+							playing={playing}
+							volume={1}
+							muted={true}
+							style={{
+								position: "absolute",
+								inset: 0,
+								width: "100%",
+								height: "100%",
+							}}
+							onEnded={onVideoEnd}
+							onError={onError}
+							onPlaying={handlePlaying}
+							onPause={onPause}
+							config={{
+								youtube: {
+									disablekb: 1,
+									rel: 0,
+								},
+							}}
+						/>
+					</Suspense>
 
 					<button
 						type="button"
