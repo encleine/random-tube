@@ -1,4 +1,5 @@
 import { useAuthStore } from "../auth";
+import { FALLBACK_VIDEOS } from "../fallback";
 import type { Video } from "../store";
 import { API_BASE } from "./config";
 
@@ -24,23 +25,29 @@ async function checkAuth(response: Response): Promise<Response> {
 	return response;
 }
 
+// There is no backend: return the built-in list instead of calling the API.
+// The original implementation is kept below, commented out.
 export async function fetchVideos(): Promise<Video[]> {
-	// 4-second timeout: if the server takes longer to respond, assume it's
-	// struggling and bail out so the app can fall back to offline tapes.
-	const controller = new AbortController();
-	const timeoutId = setTimeout(() => controller.abort(), 4000);
-	try {
-		const response = await checkAuth(
-			await fetch(VIDEOS_URL, { signal: controller.signal }),
-		);
-		if (!response.ok) {
-			throw new Error(`Server responded with status: ${response.status}`);
-		}
-		return (await response.json()) as Video[];
-	} finally {
-		clearTimeout(timeoutId);
-	}
+	return FALLBACK_VIDEOS;
 }
+
+// export async function fetchVideos(): Promise<Video[]> {
+// 	// 4-second timeout: if the server takes longer to respond, assume it's
+// 	// struggling and bail out so the app can fall back to offline tapes.
+// 	const controller = new AbortController();
+// 	const timeoutId = setTimeout(() => controller.abort(), 4000);
+// 	try {
+// 		const response = await checkAuth(
+// 			await fetch(VIDEOS_URL, { signal: controller.signal }),
+// 		);
+// 		if (!response.ok) {
+// 			throw new Error(`Server responded with status: ${response.status}`);
+// 		}
+// 		return (await response.json()) as Video[];
+// 	} finally {
+// 		clearTimeout(timeoutId);
+// 	}
+// }
 
 export async function createVideo(input: Video): Promise<Video> {
 	const response = await checkAuth(
